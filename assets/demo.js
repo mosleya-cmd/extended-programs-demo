@@ -12,6 +12,8 @@
     var count = d.getElementById('xd-count');
     var empty = d.querySelector('.xd-empty');
     var details = d.querySelector('.xd-filters');
+    var pickedLabel = d.querySelector('.xd-picked');
+    var clearBar = d.querySelector('.xd-clear--bar');
     var names = ['type', 'topic', 'cost', 'availability'];
     var picked = function (name) {
       return [].slice.call(form.querySelectorAll('input[name="' + name + '"]:checked')).map(function (i) { return i.value; });
@@ -28,6 +30,10 @@
       groups.forEach(function (g) { g.hidden = !g.querySelector('.xd-card:not([hidden])'); });
       count.textContent = 'Showing ' + shown + (shown === 1 ? ' program' : ' programs');
       if (empty) empty.hidden = shown !== 0;
+      var nPicked = names.reduce(function (s, n) { return s + f[n].length; }, 0);
+      if (pickedLabel) pickedLabel.textContent = nPicked ? ' · ' + nPicked + ' selected' : '';
+      // The bar's Clear button shows only when a filter is on and some programs remain (the empty state has its own).
+      if (clearBar) clearBar.hidden = !nPicked || shown === 0;
       if (updateUrl && window.history && window.URLSearchParams) {
         var p = new URLSearchParams();
         names.forEach(function (n) { if (f[n].length) p.set(n, f[n].join(',')); });

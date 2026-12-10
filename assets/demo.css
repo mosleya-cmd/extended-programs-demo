@@ -15,7 +15,7 @@
 .xd-demo-bar a{color:#fff;font-size:.8125rem;text-decoration:underline}
 .xd-demo-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* Keep focused items clear of the sticky bar; on phones the bar scrolls away with the page */
-@media (min-width:768px){html{scroll-padding-top:3.5rem}}
+@media (min-width:768px){html{scroll-padding-top:5rem}}
 @media (max-width:767px){.xd-demo-bar{position:static}}
 
 /* Status chips: always written out, never color alone */
@@ -42,21 +42,29 @@
 .xd-finder{border-top:1px solid var(--xd-gray);padding-top:1.5rem;margin:0 0 2rem}
 .xd-filters{display:none;margin:0}
 .xd-js .xd-filters{display:block}
-.xd-filters summary{cursor:pointer;font-weight:700;margin:0 0 .75rem;width:fit-content}
+/* Filter panel: one row per filter group, label on the left, choices wrapping to the right */
+.xd-js .xd-filters{background:var(--xd-gray-light);border:1px solid var(--xd-gray);border-radius:6px;padding:.25rem 1.25rem}
+.xd-filters summary{cursor:pointer;font-weight:700;padding:.75rem 0;width:fit-content}
 .xd-filters summary:focus-visible{outline:3px solid var(--xd-red-dark);outline-offset:2px}
-.xd-filter-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem 1.5rem}
-.xd-filter-form fieldset{border:0;margin:0;padding:0;min-width:0}
-.xd-filter-form legend{font-weight:700;margin:0 0 .4rem;padding:0}
-.xd-filter-form label.xd-check{position:relative;display:inline-flex!important;align-items:center;width:auto!important;margin:0 .4rem .5rem 0!important;padding:0!important;cursor:pointer;font-weight:400}
+.xd-picked{font-weight:400;color:var(--xd-ink-2)}
+.xd-filter-form{display:block;padding:0 0 .5rem}
+.xd-filter-form fieldset{position:relative;border:0;border-top:1px solid var(--xd-gray);margin:0;padding:.65rem 0 .3rem 8.5rem;min-width:0}
+.xd-filter-form legend{position:absolute;left:0;top:1.05rem;width:8rem;font-weight:700;margin:0;padding:0;font-size:.9375rem}
+.xd-filter-form label.xd-check{position:relative;display:inline-flex!important;align-items:center;width:auto!important;margin:0 .35rem .35rem 0!important;padding:0!important;cursor:pointer;font-weight:400;vertical-align:top}
 .xd-filter-form .xd-check input{position:absolute!important;opacity:0;width:1px!important;height:1px!important;margin:0!important;border:0;transform:none}
-.xd-filter-form .xd-check span{display:inline-block!important;min-height:0;padding:.4rem .85rem!important;border:1px solid #767676;border-radius:999px;background:#fff;color:var(--xd-ink);font-size:.9375rem!important;line-height:1.3!important;white-space:nowrap}
+.xd-filter-form .xd-check span{display:inline-block!important;min-height:0;padding:.35rem .8rem!important;border:1px solid #767676;border-radius:999px;background:#fff;color:var(--xd-ink);font-size:.875rem!important;line-height:1.3!important;white-space:nowrap}
+.xd-filter-form .xd-check:hover span{border-color:var(--xd-green);box-shadow:inset 0 0 0 1px var(--xd-green)}
 .xd-check input:checked + span{background:var(--xd-green);border-color:var(--xd-green);color:#fff}
 .xd-check input:checked + span::before{content:"\2713\00a0"}
 .xd-check input:focus-visible + span{outline:3px solid var(--xd-red-dark);outline-offset:2px}
-.xd-filter-actions{grid-column:1/-1;margin:0}
-.xd-clear{background:none;border:0;padding:.25rem 0;color:var(--xd-red-dark);text-decoration:underline;cursor:pointer;font:inherit;min-height:24px}
+@media (max-width:599px){
+  .xd-filter-form fieldset{padding-left:0}
+  .xd-filter-form legend{position:static;float:left;width:100%;margin:0 0 .4rem}
+}
+.xd-results{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem;margin:.75rem 0 0}
+.xd-clear{background:none;border:0;padding:.25rem 0;color:var(--xd-red-dark);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9375rem;min-height:24px}
 .xd-clear:focus-visible{outline:3px solid var(--xd-red-dark);outline-offset:2px}
-.xd-count{font-weight:700;margin:.75rem 0 0}
+.xd-count{font-weight:700;margin:0}
 .xd-empty{border:1px dashed #999;padding:1.25rem;margin:0 0 2rem}
 .xd-empty p{margin:0 0 .5rem}
 
