@@ -28,8 +28,39 @@
 .xd-card p.xd-chip--notify,.xd-panel p.xd-chip--notify{color:var(--xd-ink-2)}
 
 /* The theme pads its blocks one by one; the demo's sections wrap blocks, so pad the content area on small screens */
-@media (max-width:61.49em){.xd-article .page-content{padding-left:var(--site-gutter,24px);padding-right:var(--site-gutter,24px)}}
-.xd-article .page-content{overflow-wrap:break-word}
+.xd-article .page-content{overflow-wrap:break-word;box-sizing:border-box;max-width:72rem;padding-right:clamp(1.5rem,4vw,4rem)}
+@media (max-width:61.49em){.xd-article .page-content{padding-left:clamp(1.25rem,5vw,2.5rem);padding-right:clamp(1.25rem,5vw,2.5rem)}}
+/* Desktop: the theme's sidebar + content grid runs edge to edge; give it side margins and center it
+   in the same 1140px column as the page title */
+@media (min-width:62em){
+  #content.site-content{box-sizing:border-box;width:calc(100% - 2 * clamp(1rem,5vw,5rem));max-width:calc(1140px + 48px);margin-left:auto!important;margin-right:auto!important}
+  .xd-article .page-content{padding-right:0}
+}
+.xd-article img,.xd-article video,.xd-article iframe{max-width:100%;height:auto}
+
+/* Phones and small tablets: tighter spacing so content starts sooner and fits the screen */
+@media (max-width:61.49em){
+  .page-header{margin-bottom:2rem!important}
+  .site-content{margin-top:0!important}
+}
+@media (max-width:599px){
+  .xd-article .is-style-lead{font-size:1.25rem!important;line-height:1.45!important}
+  .xd-facts{font-size:1rem}
+  .xd-actions .wp-block-button{width:100%}
+  .xd-actions .wp-block-button__link{display:block;width:100%;text-align:center}
+  .xd-card.di-program-card{padding:1.5rem 1.25rem}
+  .xd-js .xd-filters{padding:.25rem .9rem}
+  .xd-band{padding:1rem 1.1rem}
+  .xd-band h2{font-size:1.3rem!important}
+  .xd-steps{grid-template-columns:1fr}
+  .xd-panel{padding:1.25rem}
+  .xd-price-n{font-size:2rem}
+  .xd-first{gap:1.5rem;margin-bottom:2rem}
+  .xd-group,.xd-section,.xd-partner-band,.xd-more,.xd-contact{margin-bottom:2rem}
+  .xd-two{grid-template-columns:1fr}
+  .xd-partner{flex-direction:column;align-items:flex-start;gap:.75rem}
+  .xd-accordion summary{font-size:1.0625rem}
+}
 
 /* Hub intro */
 .xd-hub-intro{margin:0 0 2.25rem}
@@ -95,7 +126,8 @@
 /* Program page: first screen */
 .xd-first{display:grid;gap:2rem;margin:0 0 2.75rem}
 .xd-intro .is-style-lead:first-child{margin-top:0}
-@media (min-width:62em){
+/* Side-by-side only when the content column has room for both (below this the panel sits under the intro) */
+@media (min-width:75em){
   .xd-first{grid-template-columns:minmax(0,1fr) 19rem;grid-template-areas:"intro panel";align-items:start}
   .xd-first .xd-panel{grid-area:panel;position:sticky;top:3.25rem}
   .xd-first .xd-intro{grid-area:intro}
